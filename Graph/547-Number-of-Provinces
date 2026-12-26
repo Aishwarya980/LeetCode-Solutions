@@ -1,0 +1,23 @@
+# 547. number of provinces
+# approach - DFS 
+#Time comp: O(m*n)
+class Solution(object):
+    def findCircleNum(self, isConnected):
+        """
+        :type isConnected: List[List[int]]
+        :rtype: int
+        """
+        n=len(isConnected)
+        col=len(isConnected[0])
+        provinces=0
+        seen=[False]*n
+        def dfs(city):
+            seen[city]=True
+            for next,linked in enumerate(isConnected[city]):
+                if linked==1 and not seen[next]:
+                    dfs(next)
+        for city in range(len(isConnected)):
+            if not seen[city]:
+                provinces+=1
+                dfs(city)
+        return provinces
