@@ -1,0 +1,28 @@
+#542. 01 Matrix
+#approach - multi-source bfs
+
+class Solution(object):
+    def updateMatrix(self, mat):
+        """
+        :type mat: List[List[int]]
+        :rtype: List[List[int]]
+        """
+        rows=len(mat)
+        columns=len(mat[0])
+        queue=deque()
+        for i in range(rows):
+            for j in range(columns):
+                if mat[i][j]==0:
+                    queue.append([i,j])
+                else:
+                    mat[i][j]= -1
+        directions=[(0,1),(0,-1),(1,0),(-1,0)]
+        while queue:
+            r,c=queue.popleft()
+            for x,y in directions:
+                rx,ry=r+x,c+y
+                if 0<=rx<rows and 0<=ry<columns and mat[rx][ry]== -1:
+                    mat[rx][ry]=mat[r][c]+1
+                    queue.append([rx,ry])
+        return mat
+        
