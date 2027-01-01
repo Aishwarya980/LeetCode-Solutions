@@ -1,0 +1,25 @@
+#778. Swim in Rising Water
+#approach-modified dijkstra
+import heapq
+class Solution(object):
+    def swimInWater(self, grid):
+        """
+        :type grid: List[List[int]]
+        :rtype: int
+        """
+        n=len(grid)
+        min_heap=[(grid[0][0],0,0)]
+        grid[0][0]=-1
+        while min_heap:
+            cur_max,r,c=heapq.heappop(min_heap)
+            if r==n-1 and c==n-1:
+                return cur_max
+
+            for a,b in [(0,1),(0,-1),(1,0),(-1,0)]:
+                nr,nc=a+r,b+c
+                if 0<=nr<n and 0<=nc<n and grid[nr][nc]!=-1:
+                    new_max=max(cur_max,grid[nr][nc])
+                    grid[nr][nc]=-1
+                    heapq.heappush(min_heap,(new_max,nr,nc))
+        return cur_max
+
