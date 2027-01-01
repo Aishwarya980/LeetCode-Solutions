@@ -1,0 +1,20 @@
+#684 Redundant Connection
+#appraoch-union find
+class Solution(object):
+    def findRedundantConnection(self, edges):
+        """
+        :type edges: List[List[int]]
+        :rtype: List[int]
+        """
+        n=len(edges)
+        parent=[i for i in range(n+1)]
+        def find(x):
+            if parent[x]!=x:
+                parent[x]=find(parent[x])
+            return parent[x]
+        for u,v in edges:
+            pu,pv=find(u),find(v)
+            if pu==pv:
+                return [u,v]
+            parent[pu]=pv
+        return []        
